@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15-alpine       # Какой образ использовать (легковесная версия Postgres 15)
+    container_name: todo_postgres   # Имя запущенного контейнера для удобства
+    environment:                    # Переменные окружения, которые передаются внутрь контейнера
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"                 # Проброс портов: "порт_на_твоем_ПК:порт_внутри_контейнера"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Сохранение данных, чтобы они не пропадали при перезапуске
+
+volumes:
+  postgres_data:                    # Объявление именованного тома для хранения данных
