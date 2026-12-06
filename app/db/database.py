@@ -1,12 +1,9 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-
-# 1. Строка подключения. Формат: dialect+driver://username:password@host:port/database
-# Мы используем localhost, так как Docker пробросил порт 5432 на твой компьютер
-DATABASE_URL = "postgresql://todo_user:todo_password@localhost:5432/todo_db"
+from app.config import settings
 
 # 2. Engine — это "двигатель", который управляет пулом соединений с базой данных
-engine = create_engine(DATABASE_URL)
+engine = create_engine(settings.DATABASE_URL)
 
 # 3. SessionLocal — это фабрика. Каждый раз, когда нам нужно поработать с БД,
 # мы будем вызывать SessionLocal(), чтобы получить новую сессию (как одно соединение)
