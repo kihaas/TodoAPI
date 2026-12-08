@@ -10,3 +10,5 @@ class TodoResponse(BaseModel):
     title: str
     description: str | None
     is_completed: bool = Field(default=False)
+
+    model_config = {"from_attributes": True}
