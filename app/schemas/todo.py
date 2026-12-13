@@ -11,4 +11,7 @@ class TodoResponse(BaseModel):
     description: str | None
     is_completed: bool = Field(default=False)
 
-    model_config = {"from_attributes": True}
+    model_config = {"from_attributes": True} #Он говорит Pydantic буквально:
+    # «если тебе дали не словарь, а объект — не ругайся, читай поля через getattr(obj, "id"), а не через obj["id"]».
+
+
