@@ -16,3 +16,5 @@ async def create_todo(todo: TodoCreate):
     data = todo.model_dump() #преобразовали в словарь
     data["id"] = 1
     return TodoResponse(**data)
+
+
