@@ -12,4 +12,4 @@ services:
       - postgres_data:/var/lib/postgresql/data # Сохранение данных, чтобы они не пропадали при перезапуске
 
 volumes:
-  postgres_data:                    # Объявление именованного тома для хранения данных
+  postgres_data:                    # Объявление именованного тома для хранения данныхxdcsdc
