@@ -54,3 +54,13 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
+
+
+from app.config import settings
+
+# === ШПИОН: Печатаем реальный URL, который использует Alembic ===
+print("\n=== DEBUG ALEMBIC URL ===")
+print(settings.DATABASE_URL)
+print("=========================\n")
+
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)

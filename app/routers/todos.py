@@ -25,6 +25,17 @@ async def create_todo(todo: TodoCreate, db: Session = Depends(get_db)):
     data["id"] = 1
     return TodoResponse(**data)
 
+@router.put("/{todo_id}", response_model=TodoResponse)
+async def get_todo(todo_id: int, db: Session = Depends(get_db)):
+    stmt = select(Todo).where(Todo.id == todo_id)
+    result = db.execute(stmt)
+    db_todo = result.scalars().first()
+
+    if db_todo is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Задача с id {todo_id} не найдена")
+
+    return db_todo
+
 
 # result = [(🍎,), (🍎,), (🍎,)]     ← коробки
 # с
