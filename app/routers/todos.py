@@ -37,6 +37,24 @@ async def get_todo(todo_id: int, db: Session = Depends(get_db)):
     return db_todo
 
 
+@router.put("/{todo_id}", response_model=TodoResponse)
+async def update_todo(todo_id: int, todo_update: TodoUpdate, db: Session = Depends(get_db)):
+    stmt = select(Todo).where(Todo.id == todo_id)
+    db_todo = db.execute(stmt).scalars().first()
+
+    if db_todo is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задача не найдена")
+
+    update_data = todo_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(db_todo, field, value)
+
+    db.commit()
+    db.refresh(db_todo)
+
+    return db_todo
+
+
 
 
 # result = [(🍎,), (🍎,), (🍎,)]     ← коробки
