@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import schemas
-from app.schemas.todo import TodoCreate, TodoResponse
+from app.schemas.todo import TodoCreate, TodoResponse, TodoUpdate
 from app.db.database import get_db
 from app.models.todo import Todo
 
@@ -35,6 +35,8 @@ async def get_todo(todo_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Задача с id {todo_id} не найдена")
 
     return db_todo
+
+
 
 
 # result = [(🍎,), (🍎,), (🍎,)]     ← коробки
