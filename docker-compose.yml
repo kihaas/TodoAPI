@@ -1,15 +1,29 @@
 services:
   db:
-    image: postgres:15-alpine       # Какой образ использовать (легковесная версия Postgres 15)
-    container_name: todo_postgres   # Имя запущенного контейнера для удобства
-    environment:                    # Переменные окружения, которые передаются внутрь контейнера
+    image: postgres:15-alpine
+    container_name: todo_postgres
+    environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5432:5432"                 # Проброс портов: "порт_на_твоем_ПК:порт_внутри_контейнера"
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data # Сохранение данных, чтобы они не пропадали при перезапуске
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .                      # Собирает образ из Dockerfile в текущей папке
+    container_name: todo_api
+    ports:
+      - "8000:8000"               # Пробрасываем порт 8000 на твой компьютер
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: db           # ВАЖНО: внутри Docker-сети имя хоста базы данных = имя сервиса ('db'), а не 'localhost'
+      POSTGRES_PORT: 5432
+    depends_on:
+      - db                        # Гарантирует, что база данных запустится раньше приложения
 
 volumes:
-  postgres_data:                    # Объявление именованного тома для хранения данныхxdcsdc
+  postgres_data:

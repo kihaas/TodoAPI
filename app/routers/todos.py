@@ -55,6 +55,18 @@ async def update_todo(todo_id: int, todo_update: TodoUpdate, db: Session = Depen
     return db_todo
 
 
+@router.delete("/{todo_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_todo(todo_id: int, db: Session = Depends(get_db)):
+    stmt = select(Todo).where(Todo.id == todo_id)
+    db_todo = db.execute(stmt).scalars().first()
+
+    if db_todo is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задача не найдена")
+
+    db.delete(db_todo)
+    db.commit()
+
+    return None
 
 
 # result = [(🍎,), (🍎,), (🍎,)]     ← коробки
@@ -64,7 +76,7 @@ async def update_todo(todo_id: int, todo_update: TodoUpdate, db: Session = Depen
 # .scalars() =  «вынуть
 # яблоки
 # из
-# коробок»  →  🍎, 🍎, 🍎 (пока в мешке-итераторе)
+# коробок»  →  🍎, 🍎, 🍎 (пока в мешке-итераторе) из кортежа в объекты
 #
 # .all() =  «высыпать
 # мешок
